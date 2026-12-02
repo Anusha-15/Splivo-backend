@@ -22,6 +22,9 @@ public class SplivoDbContext : DbContext
     public DbSet<Settlement> Settlements => Set<Settlement>();
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
+    public DbSet<UserExternalLogin> UserExternalLogins => Set<UserExternalLogin>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<UserToken> UserTokens => Set<UserToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -42,6 +45,36 @@ public class SplivoDbContext : DbContext
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
             .IsUnique();
+
+        // ---------- Authentication ----------
+        modelBuilder.Entity<UserExternalLogin>(b =>
+        {
+            b.HasIndex(x => new { x.Provider, x.ProviderKey }).IsUnique();
+            b.HasOne(x => x.User)
+                .WithMany(u => u.ExternalLogins)
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<RefreshToken>(b =>
+        {
+            b.HasIndex(x => x.TokenHash).IsUnique();
+            b.HasIndex(x => x.UserId);
+            b.HasOne(x => x.User)
+                .WithMany()
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<UserToken>(b =>
+        {
+            b.HasIndex(x => x.TokenHash).IsUnique();
+            b.HasIndex(x => new { x.UserId, x.Purpose });
+            b.HasOne(x => x.User)
+                .WithMany()
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
         // ---------- Role / UserRole (NAYA) ----------
         modelBuilder.Entity<Role>()
@@ -160,21 +193,34 @@ public class SplivoDbContext : DbContext
         CoreSeedData.SeedData(modelBuilder);
     }
 
-    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    // Overriding the bool overloads covers SaveChanges() and SaveChangesAsync(ct) as well.
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
+        ApplyAuditInfo();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess,
+        CancellationToken cancellationToken = default)
+    {
+        ApplyAuditInfo();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    private void ApplyAuditInfo()
+    {
+        var now = DateTime.UtcNow;
         foreach (var entry in ChangeTracker.Entries<EntityBase>())
         {
             if (entry.State == EntityState.Added)
             {
-                entry.Entity.CreatedOn = DateTime.UtcNow;
-                entry.Entity.LatestUpdatedOn = DateTime.UtcNow;
+                entry.Entity.CreatedOn = now;
+                entry.Entity.LatestUpdatedOn = now;
             }
             else if (entry.State == EntityState.Modified)
             {
-                entry.Entity.LatestUpdatedOn = DateTime.UtcNow;
+                entry.Entity.LatestUpdatedOn = now;
             }
         }
-
-        return base.SaveChangesAsync(cancellationToken);
     }
 }
