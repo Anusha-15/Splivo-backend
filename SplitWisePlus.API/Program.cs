@@ -90,12 +90,19 @@ else
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseModules(app.Environment);   // module middleware, e.g. serving uploaded files
 app.UseCors();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
+
+// Redirect root URL to Swagger
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 app.Run();
