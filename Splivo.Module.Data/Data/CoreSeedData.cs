@@ -30,6 +30,7 @@ namespace Splivo.Module.Data.Data
                     Email = "admin@splivo.com",
                     PasswordHash = AdminPasswordHash,
                     IsActive = true,
+                    EmailConfirmed = true,
                     IsSocialLogin = false,
                     LoginVia = 0,                 // 0 = Email
                     CreatedOn = SeedDate,

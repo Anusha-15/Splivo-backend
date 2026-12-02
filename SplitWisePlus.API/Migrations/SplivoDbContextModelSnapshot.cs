@@ -22,145 +22,7 @@ namespace Splivo.API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("SplitWisePlus.API.Models.Role", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime?>("LatestUpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Name")
-                        .IsUnique();
-
-                    b.ToTable("Roles");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            IsDeleted = false,
-                            LatestUpdatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Admin"
-                        },
-                        new
-                        {
-                            Id = 2L,
-                            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            IsDeleted = false,
-                            LatestUpdatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "User"
-                        });
-                });
-
-            modelBuilder.Entity("SplitWisePlus.API.Models.User", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
-
-                    b.Property<string>("FirebaseId")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsSocialLogin")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime?>("LatestUpdatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("LoginVia")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(450)
-                        .HasColumnType("character varying(450)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SocialLoginApp")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Email")
-                        .IsUnique();
-
-                    b.ToTable("Users");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "admin@splivo.com",
-                            IsActive = true,
-                            IsDeleted = false,
-                            IsSocialLogin = false,
-                            LatestUpdatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            LoginVia = 0,
-                            Name = "Admin",
-                            PasswordHash = "$2a$11$u3QvsmYQKt3UDpgz5Ie6cu.hZGxnIYPo9tqL2gup.TP46H51bbjbm"
-                        });
-                });
-
-            modelBuilder.Entity("SplitWisePlus.API.Models.UserRole", b =>
-                {
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("RoleId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("UserId", "RoleId");
-
-                    b.HasIndex("RoleId");
-
-                    b.ToTable("UserRoles");
-
-                    b.HasData(
-                        new
-                        {
-                            UserId = 1L,
-                            RoleId = 1L
-                        });
-                });
-
-            modelBuilder.Entity("Splivo.API.Models.Expense", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.Expense", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -209,7 +71,7 @@ namespace Splivo.API.Migrations
                     b.ToTable("Expenses");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.ExpenseCategory", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.ExpenseCategory", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -223,7 +85,7 @@ namespace Splivo.API.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<DateTime>("LatestUpdatedOn")
+                    b.Property<DateTime?>("LatestUpdatedOn")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
@@ -302,7 +164,7 @@ namespace Splivo.API.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.ExpenseSplit", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.ExpenseSplit", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -338,7 +200,7 @@ namespace Splivo.API.Migrations
                     b.ToTable("ExpenseSplits");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.Group", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.Group", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -374,7 +236,7 @@ namespace Splivo.API.Migrations
                     b.ToTable("Groups");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.GroupInvitation", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.GroupInvitation", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -418,7 +280,7 @@ namespace Splivo.API.Migrations
                     b.ToTable("GroupInvitations");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.GroupMember", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.GroupMember", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -458,7 +320,114 @@ namespace Splivo.API.Migrations
                     b.ToTable("GroupMembers");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.Settlement", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.RefreshToken", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("CreatedByIp")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DeviceName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime>("ExpiresOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LatestUpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ReplacedByTokenHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime?>("RevokedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.Role", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LatestUpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Roles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            LatestUpdatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Admin"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            LatestUpdatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "User"
+                        });
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.Settlement", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -502,39 +471,213 @@ namespace Splivo.API.Migrations
                     b.ToTable("Settlements");
                 });
 
-            modelBuilder.Entity("SplitWisePlus.API.Models.UserRole", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.User", b =>
                 {
-                    b.HasOne("SplitWisePlus.API.Models.Role", "Role")
-                        .WithMany("UserRoles")
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.HasOne("SplitWisePlus.API.Models.User", "User")
-                        .WithMany("UserRoles")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Navigation("Role");
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Navigation("User");
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("FirebaseId")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsSocialLogin")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastLoginOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("LatestUpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("LoginVia")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("ProfilePictureKey")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("ProfilePictureUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
+
+                    b.Property<string>("SocialLoginApp")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@splivo.com",
+                            EmailConfirmed = true,
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsSocialLogin = false,
+                            LatestUpdatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            LoginVia = 0,
+                            Name = "Admin",
+                            PasswordHash = "$2a$11$u3QvsmYQKt3UDpgz5Ie6cu.hZGxnIYPo9tqL2gup.TP46H51bbjbm"
+                        });
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.Expense", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.UserExternalLogin", b =>
                 {
-                    b.HasOne("Splivo.API.Models.ExpenseCategory", "ExpenseCategory")
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LatestUpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Provider")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("ProviderKey")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("Provider", "ProviderKey")
+                        .IsUnique();
+
+                    b.ToTable("UserExternalLogins");
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.UserRole", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("UserRoles");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1L,
+                            RoleId = 1L
+                        });
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.UserToken", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("ExpiresOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LatestUpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Purpose")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime?>("UsedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId", "Purpose");
+
+                    b.ToTable("UserTokens");
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.Expense", b =>
+                {
+                    b.HasOne("Splivo.Module.Data.Models.ExpenseCategory", "ExpenseCategory")
                         .WithMany()
                         .HasForeignKey("ExpenseCategoryId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Splivo.API.Models.Group", "Group")
+                    b.HasOne("Splivo.Module.Data.Models.Group", "Group")
                         .WithMany("Expenses")
                         .HasForeignKey("GroupId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("SplitWisePlus.API.Models.User", "PaidByUser")
+                    b.HasOne("Splivo.Module.Data.Models.User", "PaidByUser")
                         .WithMany()
                         .HasForeignKey("PaidByUserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -547,15 +690,15 @@ namespace Splivo.API.Migrations
                     b.Navigation("PaidByUser");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.ExpenseSplit", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.ExpenseSplit", b =>
                 {
-                    b.HasOne("Splivo.API.Models.Expense", "Expense")
+                    b.HasOne("Splivo.Module.Data.Models.Expense", "Expense")
                         .WithMany("Splits")
                         .HasForeignKey("ExpenseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("SplitWisePlus.API.Models.User", "User")
+                    b.HasOne("Splivo.Module.Data.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -566,9 +709,9 @@ namespace Splivo.API.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.Group", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.Group", b =>
                 {
-                    b.HasOne("SplitWisePlus.API.Models.User", "CreatedByUser")
+                    b.HasOne("Splivo.Module.Data.Models.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -577,15 +720,15 @@ namespace Splivo.API.Migrations
                     b.Navigation("CreatedByUser");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.GroupInvitation", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.GroupInvitation", b =>
                 {
-                    b.HasOne("Splivo.API.Models.Group", "Group")
+                    b.HasOne("Splivo.Module.Data.Models.Group", "Group")
                         .WithMany()
                         .HasForeignKey("GroupId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("SplitWisePlus.API.Models.User", "InvitedByUser")
+                    b.HasOne("Splivo.Module.Data.Models.User", "InvitedByUser")
                         .WithMany()
                         .HasForeignKey("InvitedByUserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -596,15 +739,15 @@ namespace Splivo.API.Migrations
                     b.Navigation("InvitedByUser");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.GroupMember", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.GroupMember", b =>
                 {
-                    b.HasOne("Splivo.API.Models.Group", "Group")
+                    b.HasOne("Splivo.Module.Data.Models.Group", "Group")
                         .WithMany("Members")
                         .HasForeignKey("GroupId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("SplitWisePlus.API.Models.User", "User")
+                    b.HasOne("Splivo.Module.Data.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -615,21 +758,32 @@ namespace Splivo.API.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.Settlement", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.RefreshToken", b =>
                 {
-                    b.HasOne("SplitWisePlus.API.Models.User", "FromUser")
+                    b.HasOne("Splivo.Module.Data.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.Settlement", b =>
+                {
+                    b.HasOne("Splivo.Module.Data.Models.User", "FromUser")
                         .WithMany()
                         .HasForeignKey("FromUserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Splivo.API.Models.Group", "Group")
+                    b.HasOne("Splivo.Module.Data.Models.Group", "Group")
                         .WithMany()
                         .HasForeignKey("GroupId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("SplitWisePlus.API.Models.User", "ToUser")
+                    b.HasOne("Splivo.Module.Data.Models.User", "ToUser")
                         .WithMany()
                         .HasForeignKey("ToUserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -642,26 +796,69 @@ namespace Splivo.API.Migrations
                     b.Navigation("ToUser");
                 });
 
-            modelBuilder.Entity("SplitWisePlus.API.Models.Role", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.UserExternalLogin", b =>
                 {
-                    b.Navigation("UserRoles");
+                    b.HasOne("Splivo.Module.Data.Models.User", "User")
+                        .WithMany("ExternalLogins")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("SplitWisePlus.API.Models.User", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.UserRole", b =>
                 {
-                    b.Navigation("UserRoles");
+                    b.HasOne("Splivo.Module.Data.Models.Role", "Role")
+                        .WithMany("UserRoles")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Splivo.Module.Data.Models.User", "User")
+                        .WithMany("UserRoles")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.Expense", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.UserToken", b =>
+                {
+                    b.HasOne("Splivo.Module.Data.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.Expense", b =>
                 {
                     b.Navigation("Splits");
                 });
 
-            modelBuilder.Entity("Splivo.API.Models.Group", b =>
+            modelBuilder.Entity("Splivo.Module.Data.Models.Group", b =>
                 {
                     b.Navigation("Expenses");
 
                     b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.Role", b =>
+                {
+                    b.Navigation("UserRoles");
+                });
+
+            modelBuilder.Entity("Splivo.Module.Data.Models.User", b =>
+                {
+                    b.Navigation("ExternalLogins");
+
+                    b.Navigation("UserRoles");
                 });
 #pragma warning restore 612, 618
         }

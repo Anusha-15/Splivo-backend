@@ -6,4 +6,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Splivo.Infrastructure\Splivo.Infrastructure.csproj" />
+    <ProjectReference Include="..\Splivo.Module.Data\Splivo.Module.Data.csproj" />
+    <ProjectReference Include="..\Splivo.Module.Dtos\Splivo.Module.Dtos.csproj" />
+  </ItemGroup>
+
 </Project>

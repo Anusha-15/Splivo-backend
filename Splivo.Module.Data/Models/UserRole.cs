@@ -1,14 +1,12 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿namespace Splivo.Module.Data.Models;
 
-namespace Splivo.Module.Data.Models;
-
-public class UserRole : IdentityUserRole<long>
+public class UserRole
 {
-    public override long UserId { get; set; }
+    public long UserId { get; set; }
 
-    public User User { get; set; }
+    public User User { get; set; } = null!;
 
-    public override long RoleId { get; set; }
+    public long RoleId { get; set; }
 
-    public Role Role { get; set; }
+    public Role Role { get; set; } = null!;
 }

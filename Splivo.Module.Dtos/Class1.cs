@@ -1,4 +1,4 @@
-﻿namespace Splivo.Infrastructure
+﻿namespace Splivo.Module.Dtos
 {
     public class Class1
     {

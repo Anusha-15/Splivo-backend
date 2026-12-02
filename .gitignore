@@ -9,3 +9,6 @@
 !.env.example
 *.csproj.user
 **/appsettings.json
+
+# User uploaded files
+SplitWisePlus.API/uploads/

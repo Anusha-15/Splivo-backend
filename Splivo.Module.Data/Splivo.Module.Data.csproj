@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Splivo.Module.Core\Splivo.Module.Core.csproj" />
+    <ProjectReference Include="..\Splivo.Infrastructure\Splivo.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
